@@ -1,0 +1,129 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "mysql"
+  url      = env("DATABASE_URL")
+}
+
+model Brand {
+  id        Int       @id @default(autoincrement())
+  name      String    @unique @db.VarChar(120)
+  slug      String    @unique @db.VarChar(140)
+  sortOrder Int       @default(0)
+  products  Product[]
+  createdAt DateTime  @default(now())
+}
+
+model Category {
+  id         Int       @id @default(autoincrement())
+  name       String    @unique @db.VarChar(120)
+  slug       String    @unique @db.VarChar(140)
+  introTitle String?   @db.VarChar(255)
+  introText  String?   @db.Text
+  sortOrder  Int       @default(0)
+  products   Product[]
+  createdAt  DateTime  @default(now())
+}
+
+model Product {
+  id          Int            @id @default(autoincrement())
+  slug        String         @unique @db.VarChar(200)
+  name        String         @db.VarChar(200)
+  brandId     Int
+  brand       Brand          @relation(fields: [brandId], references: [id])
+  categoryId  Int
+  category    Category       @relation(fields: [categoryId], references: [id])
+  size        String         @default("") @db.VarChar(60)
+  price       Int
+  oldPrice    Int?
+  stock       Int            @default(0)
+  badge       String?        @db.VarChar(40)
+  tagline     String         @default("") @db.Text
+  benefits    String         @default("") @db.Text
+  howTo       String         @default("") @db.Text
+  ingredients String         @default("") @db.Text
+  skinTypes   String         @default("") @db.VarChar(255)
+  bestseller  Boolean        @default(false)
+  isNew       Boolean        @default(false)
+  active      Boolean        @default(true)
+  sortOrder   Int            @default(0)
+  images      ProductImage[]
+  orderItems  OrderItem[]
+  createdAt   DateTime       @default(now())
+  updatedAt   DateTime       @updatedAt
+
+  @@index([categoryId])
+  @@index([brandId])
+}
+
+model ProductImage {
+  id        Int      @id @default(autoincrement())
+  productId Int
+  product   Product  @relation(fields: [productId], references: [id], onDelete: Cascade)
+  data      Bytes    @db.LongBlob
+  mime      String   @db.VarChar(60)
+  position  Int      @default(0)
+  createdAt DateTime @default(now())
+
+  @@index([productId])
+}
+
+enum OrderStatus {
+  E_RE
+  KONFIRMUAR
+  NE_DERGIM
+  DOREZUAR
+  ANULUAR
+}
+
+model Order {
+  id        Int         @id @default(autoincrement())
+  number    String      @unique @db.VarChar(20)
+  name      String      @db.VarChar(160)
+  phone     String      @db.VarChar(40)
+  email     String?     @db.VarChar(160)
+  city      String      @db.VarChar(80)
+  address   String      @db.VarChar(255)
+  note      String?     @db.Text
+  slot      String?     @db.VarChar(80)
+  payment   String      @db.VarChar(60)
+  gift      Boolean     @default(false)
+  giftMsg   String?     @db.Text
+  promoCode String?     @db.VarChar(40)
+  subtotal  Int
+  discount  Int         @default(0)
+  shipping  Int         @default(0)
+  total     Int
+  status    OrderStatus @default(E_RE)
+  items     OrderItem[]
+  createdAt DateTime    @default(now())
+  updatedAt DateTime    @updatedAt
+
+  @@index([status])
+  @@index([createdAt])
+}
+
+model OrderItem {
+  id        Int      @id @default(autoincrement())
+  orderId   Int
+  order     Order    @relation(fields: [orderId], references: [id], onDelete: Cascade)
+  productId Int?
+  product   Product? @relation(fields: [productId], references: [id], onDelete: SetNull)
+  name      String   @db.VarChar(200)
+  brand     String   @db.VarChar(120)
+  price     Int
+  qty       Int
+}
+
+model PromoCode {
+  id        Int       @id @default(autoincrement())
+  code      String    @unique @db.VarChar(40)
+  percent   Int
+  active    Boolean   @default(true)
+  maxUses   Int?
+  usedCount Int       @default(0)
+  expiresAt DateTime?
+  createdAt DateTime  @default(now())
+}
