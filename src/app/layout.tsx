@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { display, sans } from "@/lib/fonts";
+import { display, mobile, sans } from "@/lib/fonts";
 import { STORE } from "@/lib/config";
 import "./globals.css";
 
@@ -12,7 +12,7 @@ export const viewport: Viewport = { themeColor: "#fcf7f3" };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="sq" className={`${display.variable} ${sans.variable}`} suppressHydrationWarning>
+    <html lang="sq" className={`${display.variable} ${sans.variable} ${mobile.variable}`} suppressHydrationWarning>
       <body>{children}</body>
     </html>
   );

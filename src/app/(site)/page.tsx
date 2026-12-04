@@ -23,7 +23,7 @@ const PERKS: [string, string, string][] = [
 
 export default async function Home() {
   const [products, allBrands] = await Promise.all([catalog(), brands()]);
-  const star = products.find((p) => p.bestseller) ?? products[0];
+  const heroPicks = [...products.filter((p) => p.bestseller), ...products.filter((p) => !p.bestseller)].filter((p) => p.images.length).slice(0, 3);
   const brandNames = allBrands.filter((b) => b.count > 0).map((b) => b);
   const half = Math.ceil(brandNames.length / 2);
   const rows = [brandNames.slice(0, half), brandNames.slice(half)].filter((r) => r.length);
@@ -31,75 +31,87 @@ export default async function Home() {
   return (
     <>
       {/* hero */}
-      <section className="relative h-[92svh] max-h-[940px] min-h-[640px] overflow-hidden bg-bone">
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src="/img/hero.jpg" alt="Produkte kujdesi mbi gur travertini në dritën e mbrëmjes" className="kb absolute inset-0 h-full w-full object-cover object-[72%_center]" />
-        <div className="absolute inset-0 bg-linear-to-t from-paper via-paper/75 to-paper/0 md:bg-linear-to-r md:from-paper md:via-paper/60 md:to-transparent" />
-        <div className="relative mx-auto flex h-full max-w-[1440px] flex-col justify-end px-5 pb-10 md:justify-center md:px-12 md:pb-0">
-          <p className="fadein eyebrow" style={{ ["--d" as string]: ".2s" }}>
-            <Icon name="shield" size="sm" /> Distributor i autorizuar në Tiranë
-          </p>
-          <h1 className="mt-5 max-w-[760px] font-display text-[clamp(44px,8vw,104px)] leading-[0.98]">
-            <Words text="Origjinale." base={0.2} />
-            <br />
-            <Words text="E garantuar." base={0.35} />
-            <br />
-            <em className="text-rose">
-              <Words text="Te dera juaj sot." base={0.55} />
-            </em>
-          </h1>
-          <p className="fadein mt-6 max-w-[460px] text-[16px] leading-[1.7] text-soft md:mt-8 md:text-[17px]" style={{ ["--d" as string]: "1s" }}>
-            Produktet koreane për të cilat flasin të gjithë, të sjella nga distributorët e autorizuar. Pa kopje, pa produkte të skaduara, pa surpriza.
-          </p>
-          <div className="fadein mt-7 w-full max-w-[460px]" style={{ ["--d" as string]: "1.1s" }}>
-            <Open panel="search" className="glass flex h-14 w-full items-center gap-3 rounded-full px-5 text-left text-[15px] text-soft shadow-[0_20px_40px_-30px_rgba(42,28,25,.6)] transition hover:bg-paper">
-              <Icon name="search" className="text-rose" />
-              <span className="flex-1 truncate">Kërkoni produkt, markë ose shqetësim</span>
-              <span className="hidden rounded-full bg-ink px-3 py-1 text-[11px] font-bold text-paper sm:inline">Kërko</span>
-            </Open>
+      <section className="relative -mt-[72px] overflow-hidden bg-[#f8ece5] pt-[72px] md:-mt-[78px] md:pt-[78px]">
+        <div className="blob left-[-10%] top-[5%] h-[420px] w-[420px] bg-peach/70" />
+        <div className="blob bottom-[-10%] right-[20%] h-[460px] w-[460px] bg-rose/25" style={{ animationDelay: "-6s" }} />
+        <div className="blob right-[-5%] top-[10%] h-[320px] w-[320px] bg-blush" style={{ animationDelay: "-10s" }} />
+        <div className="relative mx-auto grid max-w-[1440px] grid-cols-1 items-center gap-10 px-5 pb-12 pt-8 md:min-h-[min(860px,calc(100svh-114px))] md:grid-cols-12 md:gap-12 md:px-12 md:py-16">
+          <div className="md:col-span-6">
+            <p className="fadein eyebrow" style={{ ["--d" as string]: ".2s" }}>
+              <Icon name="shield" size="sm" /> Distributor i autorizuar në Tiranë
+            </p>
+            <h1 className="mt-5 font-display text-[clamp(40px,6.6vw,88px)] leading-[1.02]">
+              <Words text="Origjinale." base={0.2} />
+              <br />
+              <Words text="E garantuar." base={0.35} />
+              <br />
+              <span className="text-rose">
+                <Words text="Te dera juaj sot." base={0.55} />
+              </span>
+            </h1>
+            <p className="fadein mt-6 max-w-[480px] text-[16px] leading-[1.7] text-soft md:text-[17px]" style={{ ["--d" as string]: "1s" }}>
+              Produktet koreane për të cilat flasin të gjithë, të sjella nga distributorët e autorizuar. Pa kopje, pa produkte të skaduara, pa surpriza.
+            </p>
+            <div className="fadein mt-7 w-full max-w-[480px]" style={{ ["--d" as string]: "1.1s" }}>
+              <Open panel="search" className="glass flex h-14 w-full items-center gap-3 rounded-full px-5 text-left text-[15px] text-soft shadow-[0_20px_40px_-30px_rgba(42,28,25,.6)] transition hover:bg-paper">
+                <Icon name="search" className="text-rose" />
+                <span className="flex-1 truncate">Kërkoni produkt, markë ose shqetësim</span>
+                <span className="hidden rounded-full bg-ink px-3 py-1 text-[11px] font-bold text-paper sm:inline">Kërko</span>
+              </Open>
+            </div>
+            <div className="fadein mt-5 flex flex-wrap gap-3" style={{ ["--d" as string]: "1.2s" }}>
+              <Link href="/dyqani" className="btn btn-dark max-sm:flex-1">
+                Shiko dyqanin <Icon name="arrow" size="sm" />
+              </Link>
+              <Open panel="quiz" className="btn btn-out max-sm:flex-1">
+                <Icon name="leaf" size="sm" /> Kuizi i lëkurës
+              </Open>
+            </div>
           </div>
-          <div className="fadein mt-5 flex flex-wrap gap-3" style={{ ["--d" as string]: "1.2s" }}>
-            <Link href="/dyqani" className="btn btn-dark">
-              Shiko dyqanin <Icon name="arrow" size="sm" />
-            </Link>
-            <Open panel="quiz" className="btn btn-out">
-              <Icon name="leaf" size="sm" /> Rutina në 30 sekonda
-            </Open>
-          </div>
+          {heroPicks.length > 0 && (
+            <div className="grid grid-cols-3 gap-2.5 md:col-span-6 md:h-[600px] md:grid-cols-2 md:grid-rows-2 md:gap-4">
+              {heroPicks.map((p, k) => (
+                <Link
+                  key={p.id}
+                  href={`/produkt/${p.slug}`}
+                  style={{ ["--d" as string]: `${0.5 + k * 0.15}s` }}
+                  className={`up group relative block aspect-[3/4] overflow-hidden rounded-[20px] bg-bone shadow-[0_30px_60px_-36px_rgba(42,28,25,.55)] md:aspect-auto md:rounded-[28px] ${k === 0 ? "md:row-span-2" : ""}`}
+                >
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img src={imgUrl(p.images[0])} alt={p.name} className="absolute inset-0 h-full w-full object-cover transition duration-[1.6s] md:group-hover:scale-105" />
+                  {k === 0 && (
+                    <span className="glass absolute left-2 top-2 flex items-center gap-1.5 rounded-full px-2.5 py-1 text-[10px] font-bold uppercase tracking-[0.1em] md:left-4 md:top-4 md:px-3.5 md:py-1.5 md:text-[11px]">
+                      <Icon name="crown" size="xs" className="text-rose" /> <span className="hidden sm:inline">Më i shituri</span><span className="sm:hidden">Top</span>
+                    </span>
+                  )}
+                  <span className="glass absolute inset-x-1.5 bottom-1.5 rounded-[14px] px-2.5 py-2 md:inset-x-3 md:bottom-3 md:flex md:items-center md:gap-3 md:rounded-[20px] md:px-4 md:py-3">
+                    <span className="min-w-0 md:flex-1">
+                      <span className="hidden text-[10px] font-bold uppercase tracking-[0.14em] text-rose md:block">{p.brand}</span>
+                      <span className="hidden truncate font-display text-[16px] font-semibold leading-snug md:block">{p.name}</span>
+                      <span className="block text-[12px] font-bold md:mt-0.5 md:text-[14px]">{L(p.price)}</span>
+                    </span>
+                    <span className="hidden h-10 w-10 flex-none items-center justify-center rounded-full bg-ink text-paper transition group-hover:bg-rose md:flex">
+                      <Icon name="arrow" size="sm" />
+                    </span>
+                  </span>
+                </Link>
+              ))}
+            </div>
+          )}
         </div>
-        {star && (
-          <Link
-            href={`/produkt/${star.slug}`}
-            className="float glass absolute bottom-10 right-10 hidden w-[320px] items-center gap-4 rounded-[24px] p-3 pr-5 shadow-[0_30px_60px_-30px_rgba(42,28,25,.6)] lg:flex"
-          >
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src={imgUrl(star.images[0])} alt="" className="h-24 w-20 rounded-2xl object-cover" />
-            <span className="min-w-0">
-              <span className="flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-[0.12em] text-rose">
-                <Icon name="crown" size="sm" /> Më i shituri i javës
-              </span>
-              <span className="mt-1 block font-display text-[17px] font-semibold leading-snug">
-                {star.brand} {star.name}
-              </span>
-              <span className="mt-1 block text-[14px] font-bold">
-                {L(star.price)} {star.oldPrice ? <span className="font-normal text-mute line-through">{L(star.oldPrice)}</span> : null}
-              </span>
-            </span>
-          </Link>
-        )}
       </section>
 
       {/* përfitimet */}
       <section className="border-b line bg-paper">
-        <div className="noscrollbar mx-auto flex max-w-[1440px] gap-3 overflow-x-auto px-5 py-5 md:grid md:grid-cols-4 md:gap-0 md:px-12 md:py-0">
+        <div className="mx-auto grid max-w-[1440px] grid-cols-2 gap-2.5 px-5 py-5 md:grid-cols-4 md:gap-0 md:px-12 md:py-0">
           {PERKS.map(([i, a, b], k) => (
-            <div key={a} className={`rv flex flex-none items-center gap-4 rounded-2xl bg-bone px-5 py-4 md:rounded-none md:bg-transparent md:px-8 md:py-8 ${k ? "md:border-l md:line" : ""}`} style={{ ["--d" as string]: `${k * 0.08}s` }}>
-              <span className="flex h-12 w-12 flex-none items-center justify-center rounded-full bg-blush text-rose">
-                <Icon name={i} />
+            <div key={a} className={`rv flex flex-col gap-3 rounded-[18px] bg-bone p-4 md:flex-row md:items-center md:gap-4 md:rounded-none md:bg-transparent md:px-8 md:py-8 ${k ? "md:border-l md:line" : ""}`} style={{ ["--d" as string]: `${k * 0.08}s` }}>
+              <span className="flex h-10 w-10 flex-none items-center justify-center rounded-full bg-blush text-rose md:h-12 md:w-12">
+                <Icon name={i} size="sm" />
               </span>
               <div>
-                <p className="whitespace-nowrap text-[15px] font-bold">{a}</p>
-                <p className="whitespace-nowrap text-[13px] text-soft">{b}</p>
+                <p className="text-[14px] font-bold leading-snug md:text-[15px]">{a}</p>
+                <p className="mt-0.5 text-[12px] leading-snug text-soft md:text-[13px]">{b}</p>
               </div>
             </div>
           ))}
@@ -166,22 +178,32 @@ export default async function Home() {
           accent="Fillojmë nga aty."
           right={<p className="rv max-w-[360px] text-[16px] leading-relaxed text-soft">Zgjidhni shqetësimin kryesor dhe ju tregojmë vetëm produktet që e trajtojnë.</p>}
         />
-        <div className="snap -mx-5 mt-12 gap-4 px-5 pb-2 md:mx-0 md:grid md:grid-cols-5 md:gap-5 md:px-0">
+        <div className="mt-10 grid grid-cols-2 gap-3 md:mt-12 md:grid-cols-5 md:gap-5">
           {CONCERNS.map(([i, t, d, skin, img], n) => {
             const match = skin ? products.find((p) => p.skin.includes(skin)) : products.find((p) => p.category === "Sytë");
             const pic = match ? imgUrl(match.images[0]) : img;
             const href = skin ? `/dyqani?lekura=${encodeURIComponent(skin)}` : "/dyqani?kategoria=syte";
+            const wide = n === CONCERNS.length - 1 && CONCERNS.length % 2 === 1;
             return (
-              <Link key={t} href={href} data-concern className="rv lift group relative block aspect-[3/4] w-[64%] overflow-hidden rounded-[24px] bg-bone sm:w-[40%] md:w-auto" style={{ ["--d" as string]: `${n * 0.07}s` }}>
+              <Link
+                key={t}
+                href={href}
+                data-concern
+                className={`rv lift group relative block overflow-hidden rounded-[22px] bg-bone md:aspect-[3/4] md:rounded-[24px] ${wide ? "col-span-2 aspect-[2/1] md:col-span-1" : "aspect-[3/4]"}`}
+                style={{ ["--d" as string]: `${(n % 2) * 0.07}s` }}
+              >
                 {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src={pic} alt="" className="absolute inset-0 h-full w-full object-cover transition duration-[1.6s] group-hover:scale-105" />
-                <span className="glass absolute left-4 top-4 flex h-11 w-11 items-center justify-center rounded-full text-rose">
-                  <Icon name={i} />
+                <img src={pic} alt="" className="absolute inset-0 h-full w-full object-cover transition duration-[1.6s] md:group-hover:scale-105" />
+                <span className="glass absolute left-3 top-3 flex h-9 w-9 items-center justify-center rounded-full text-rose md:left-4 md:top-4 md:h-11 md:w-11">
+                  <Icon name={i} size="sm" />
                 </span>
-                <span className="glass-dark absolute inset-x-3 bottom-3 rounded-[18px] p-4 text-paper">
-                  <span className="block font-display text-[19px] font-semibold leading-tight">{t}</span>
-                  <span className="mt-1 block text-[13px] text-paper/80">{d}</span>
-                  <span className="mt-3 flex items-center gap-2 text-[11px] font-bold uppercase tracking-[0.14em]">
+                <span className="glass-dark absolute inset-x-2 bottom-2 rounded-[16px] p-3 text-paper md:inset-x-3 md:bottom-3 md:rounded-[18px] md:p-4">
+                  <span className="flex items-center justify-between gap-2">
+                    <span className="block font-display text-[15px] font-semibold leading-tight md:text-[19px]">{t}</span>
+                    <Icon name="arrow" size="sm" className="flex-none md:hidden" />
+                  </span>
+                  <span className="mt-1 hidden text-[13px] text-paper/80 md:block">{d}</span>
+                  <span className="mt-3 hidden items-center gap-2 text-[11px] font-bold uppercase tracking-[0.14em] md:flex">
                     Shiko produktet <Icon name="arrow" size="sm" />
                   </span>
                 </span>

@@ -7,7 +7,7 @@ export default function NotFound() {
       <div className="blob left-[10%] top-[15%] h-[360px] w-[360px] bg-peach/60" />
       <div className="blob bottom-[10%] right-[10%] h-[300px] w-[300px] bg-rose/25" />
       <div className="relative">
-        <Link href="/" className="font-display text-[26px] font-semibold tracking-[0.3em]">
+        <Link href="/" className="logo font-display text-[26px] font-semibold tracking-[0.3em]">
           {STORE.name}
         </Link>
         <h1 className="mt-10 font-display text-[clamp(44px,8vw,96px)] leading-none">
